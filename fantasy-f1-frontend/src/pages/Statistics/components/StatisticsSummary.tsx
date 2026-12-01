@@ -4,6 +4,7 @@ import ReactCardFlip from 'react-card-flip';
 import { FaChevronDown, FaInfoCircle } from 'react-icons/fa';
 import type { FC } from 'react';
 import ChampionshipProgressionChart from './ChampionshipProgressionChart';
+import ChampionshipProgressionReplay from './ChampionshipProgressionReplay';
 
 interface StatisticsSummaryProps {
   userId?: string;
@@ -239,6 +240,9 @@ const StatisticsSummary: React.FC<StatisticsSummaryProps> = ({ userId, leagueId,
     {/* Championship Progression Chart */}
     {leagueId && (
       <ChampionshipProgressionChart leagueId={leagueId} glassShade={glassShade} />
+    )}
+    {leagueId && (
+      <ChampionshipProgressionReplay leagueId={leagueId} glassShade={glassShade} />
     )}
     </>
   );
