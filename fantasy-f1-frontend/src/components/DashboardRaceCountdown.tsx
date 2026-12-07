@@ -78,7 +78,9 @@ const DashboardRaceCountdown: React.FC<DashboardRaceCountdownProps> = ({ leagueI
           setTimeLeft(calculateTimeLeft(target));
         }
       } catch (err) {
-        setError('Failed to load race data');
+        const response = (err as { response?: { status?: number; data?: { hasUpcomingRace?: boolean } } }).response;
+        const seasonOver = response?.status === 404 && response.data?.hasUpcomingRace === false;
+        setError(seasonOver ? 'The season has ended, see you in 2027!' : 'Failed to load race data');
       } finally {
         setLoading(false);
       }
