@@ -5,7 +5,7 @@ import { getUsedSelections, saveSelections, getCurrentSelections, Selection, Use
 import { getLeague, getLeagueOpponents, Opponent } from '../services/leagueService';
 import { getPlayerDeck, activateCards, getRaceCards, getUsedCards, Card, RaceCardSelection } from '../services/cardService';
 import IconWrapper from '../utils/iconWrapper';
-import { FaLock, FaEdit, FaCheck, FaTimes, FaArrowLeft, FaPlus } from 'react-icons/fa';
+import { FaLock, FaEdit, FaCheck, FaTimes, FaArrowLeft, FaPlus, FaFlagCheckered } from 'react-icons/fa';
 import { teamColors, getTeamColor } from '../constants/teamColors';
 import { getDrivers, getTeams, getDriverTeams } from '../utils/validation';
 import { getTimeUntilLock, isSelectionsLocked, formatTimeLeft, getLastRaceResultRound } from '../utils/raceUtils';
@@ -896,8 +896,11 @@ const NextRaceSelections: React.FC = () => {
         />
         <div className="relative w-full flex flex-col bg-transparent text-white z-10">
           <div className="flex-1 container mx-auto px-4 py-8 pt-16">
-            <div className="w-full max-w-5xl mx-auto p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-center">
-              The season has ended, see you in 2027!
+            <div className="w-full max-w-5xl mx-auto p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-white text-center">
+              <div className="flex items-center justify-center gap-3">
+                <IconWrapper icon={FaFlagCheckered} size={22} className="text-white" />
+                <span>The season has ended, see you in 2027!</span>
+              </div>
             </div>
           </div>
         </div>
