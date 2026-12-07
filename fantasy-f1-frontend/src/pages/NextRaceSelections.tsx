@@ -275,7 +275,9 @@ const NextRaceSelections: React.FC = () => {
       }
     } catch (err) {
       console.error('Error fetching data:', err);
-      setError('Failed to load data');
+      const response = (err as { response?: { status?: number; data?: { hasUpcomingRace?: boolean } } }).response;
+      const seasonOver = response?.status === 404 && response.data?.hasUpcomingRace === false;
+      setError(seasonOver ? 'The season has ended, see you in 2027!' : 'Failed to load data');
       setLastRaceResultRound(null);
     } finally {
       setLoading(false);
@@ -876,6 +878,30 @@ const NextRaceSelections: React.FC = () => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-red-500"></div>
       </div>
+    );
+  }
+
+  if (error === 'The season has ended, see you in 2027!') {
+    return (
+      <>
+        <div
+          className="fixed inset-0 w-full h-full z-0"
+          style={{
+            backgroundImage: 'url("/Selection_page.png")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            backgroundAttachment: 'fixed',
+          }}
+        />
+        <div className="relative w-full flex flex-col bg-transparent text-white z-10">
+          <div className="flex-1 container mx-auto px-4 py-8 pt-16">
+            <div className="w-full max-w-5xl mx-auto p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-center">
+              The season has ended, see you in 2027!
+            </div>
+          </div>
+        </div>
+      </>
     );
   }
 
