@@ -239,7 +239,10 @@ async function generateChampionshipChartImage(leagueId, season, type = 'driver')
       }
     }
 
-    const launchOptions = executablePath ? { executablePath } : {};
+    const launchOptions = {
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+      ...(executablePath ? { executablePath } : {})
+    };
     const browser = await puppeteer.launch(launchOptions);
     const page = await browser.newPage();
     await page.setViewport({ width: 800, height: 450 });
@@ -375,7 +378,10 @@ async function generateSeasonArchivePdf(league, seasonData, outputPath = null) {
     }
   }
   
-  const launchOptions = executablePath ? { executablePath } : {};
+  const launchOptions = {
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+    ...(executablePath ? { executablePath } : {})
+  };
   const browser = await puppeteer.launch(launchOptions);
   const page = await browser.newPage();
   

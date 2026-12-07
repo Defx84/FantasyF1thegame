@@ -12,6 +12,7 @@ RUN apk add --no-cache \
 
 # Prevent Puppeteer from downloading Chromium again
 ENV PUPPETEER_SKIP_DOWNLOAD=true
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 WORKDIR /app
 

@@ -327,6 +327,24 @@ app.listen(port, async () => {
         
         console.log('📧 Season archive email scheduled via cron for December 7th at 20:40 UK time');
 
+        // One-off catch-up: the 7 December 2026 send did not go out.
+        // Do not repeat this in later years; 7 December remains the only annual send.
+        cron.schedule('0 8 8 12 *', async () => {
+            const londonYear = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/London',
+                year: 'numeric'
+            }).format(new Date());
+            if (londonYear !== '2026') return;
+
+            console.log('📧 Running one-off season archive send for 8 December 2026 at 08:00 UK time...');
+            try {
+                await processSeasonArchive(2026, '8 December 2026 at 08:00 UK time');
+            } catch (error) {
+                console.error('❌ Error during 8 December 2026 season archive send:', error);
+            }
+        }, { timezone: 'Europe/London' });
+        console.log('📧 One-off season archive email scheduled for 8 December 2026 at 08:00 UK time');
+
         // Schedule one-time slug discovery for 12:30 GMT
         const now = new Date();
         const targetTime = new Date();
