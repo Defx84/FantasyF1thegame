@@ -3,6 +3,7 @@ const LeagueLeaderboard = require('../models/LeagueLeaderboard');
 const League = require('../models/League');
 const { handleError } = require('../utils/errorHandler');
 const RaceResult = require('../models/RaceResult');
+const RaceCalendar = require('../models/RaceCalendar');
 const { getSeasonArchiveData } = require('../utils/seasonArchiveData');
 const { generateSeasonArchivePdf } = require('../utils/seasonArchivePdf');
 const { sendSeasonArchiveToLeague } = require('../utils/email');
@@ -12,11 +13,19 @@ const { sendSeasonArchiveToLeague } = require('../utils/email');
  */
 const isSeasonComplete = async (season) => {
     try {
-        // Get all races for the season
-        const races = await RaceResult.find({ season });
-        
-        // Check if all races are completed
-        return races.every(race => race.status === 'completed');
+        const calendar = await RaceCalendar.find({ season }).select('round status').lean();
+        const requiredRounds = calendar
+            .filter(race => race.status !== 'cancelled')
+            .map(race => race.round);
+        if (requiredRounds.length === 0) return false;
+
+        const completed = await RaceResult.find({
+            season,
+            round: { $in: requiredRounds },
+            status: 'completed'
+        }).select('round').lean();
+        const completedRounds = new Set(completed.map(race => race.round));
+        return requiredRounds.every(round => completedRounds.has(round));
     } catch (error) {
         console.error('Error checking season completion:', error);
         throw error;

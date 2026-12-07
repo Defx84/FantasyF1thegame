@@ -221,13 +221,32 @@ app.listen(port, async () => {
                 
                 if (seasonComplete) {
                     console.log(`🏁 Season ${season} is complete! Processing final standings for all leagues...`);
+
+                    const openLeagues = await League.find({
+                        season: season,
+                        $or: [
+                            { seasonStatus: { $ne: 'completed' } },
+                            { finalStandings: { $exists: false } },
+                            { finalStandings: null }
+                        ]
+                    }).select('name seasonStatus');
+
+                    for (const league of openLeagues) {
+                        try {
+                            console.log(`📌 Closing league: ${league.name} (${league._id}), current status: ${league.seasonStatus}`);
+                            await updateLeagueWithFinalStandings(league._id, season, true);
+                            console.log(`✅ League marked complete: ${league.name}`);
+                        } catch (closeError) {
+                            console.error(`❌ Failed to mark league complete: ${league.name}`, closeError);
+                        }
+                    }
                     
                     // Get all completed leagues for this season that have finalStandings
                     // This will send emails to all completed leagues
                     const leagues = await League.find({ 
                         season: season,
                         seasonStatus: 'completed',
-                        finalStandings: { $exists: true }
+                        finalStandings: { $exists: true, $ne: null }
                     }).populate('members', 'email username');
                     
                     console.log(`📊 Found ${leagues.length} completed league(s) to send season archive emails`);
@@ -308,22 +327,6 @@ app.listen(port, async () => {
         
         console.log('📧 Season archive email scheduled via cron for December 7th at 20:40 UK time');
 
-        // Schedule season archive PDF generation (run on December 8th at 8am UK time)
-        // Cron: minute 0, hour 8, day 8, month 12 (December), any day of week
-        cron.schedule('0 8 8 12 *', async () => {
-            console.log('📧 Running scheduled season archive PDF generation on December 8th at 8am UK time...');
-            const currentYear = new Date().getFullYear();
-            const today = new Date();
-            
-            // Verify we're actually on December 8th (cron should handle this, but double-check)
-            if (today.getDate() !== 8 || today.getMonth() !== 11) { // Month is 0-indexed, so 11 = December
-                console.log(`⏭️ Skipping - today is not December 8th (current date: ${today.toDateString()})`);
-                return;
-            }
-            
-            await processSeasonArchive(currentYear, 'December 8th at 8am UK time');
-        }, { timezone: 'Europe/London' });
-        
         // Schedule one-time slug discovery for 12:30 GMT
         const now = new Date();
         const targetTime = new Date();
