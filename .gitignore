@@ -14,3 +14,4 @@ yarn-error.log
 # Backend scripts (not required for app to run; keep locally for maintenance only)
 fantasy-f1-backend/scripts/
 fantasy-f1-backend/src/scripts/
+fantasy-f1-backend/coverage/
