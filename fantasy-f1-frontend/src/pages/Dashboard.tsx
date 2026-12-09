@@ -383,40 +383,10 @@ const Dashboard: React.FC = () => {
                   >
                     {/* Create League */}
                     <div className="min-w-full h-64 flex flex-col justify-center p-2 bg-white/[0.02] rounded-xl border border-white/10">
-                      <h2 className="text-sm font-bold text-white mb-1 break-words">Create New League</h2>
-                      <form onSubmit={handleCreateLeague} className="flex flex-col gap-1 w-full">
-                        <div className="w-full">
-                          <label htmlFor="leagueName" className="block text-white mb-1 text-xs truncate">
-                            League Name
-                          </label>
-                          <input
-                            type="text"
-                            id="leagueName"
-                            value={leagueName}
-                            onChange={(e) => setLeagueName(e.target.value)}
-                            className="w-full px-2 py-1 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50 focus:outline-none focus:border-red-500 text-xs"
-                            placeholder="Enter league name"
-                            required
-                          />
-                        </div>
-                        {error && (
-                          <div className="text-red-500 text-xs break-words">
-                            {error}
-                          </div>
-                        )}
-                        {success && (
-                          <div className="text-green-500 text-xs break-words">
-                            {success}
-                          </div>
-                        )}
-                        <button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-2 rounded-lg transition-colors disabled:opacity-50 text-xs"
-                        >
-                          {isSubmitting ? 'Creating...' : 'Create League'}
-                        </button>
-                      </form>
+                      <h2 className="text-sm font-bold text-white mb-2 break-words">Create New League</h2>
+                      <div className="p-3 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-200 text-xs leading-relaxed">
+                        The season is now over, league creation will be available again in 2027
+                      </div>
                     </div>
                     {/* Join League */}
                     <div className="min-w-full h-64 flex flex-col justify-center p-2 bg-white/[0.02] rounded-xl border border-white/10">

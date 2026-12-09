@@ -33,6 +33,11 @@ const generateLeagueCode = async () => {
 
 const createLeague = async (req, res) => {
     try {
+        return res.status(403).json({
+            error: 'The season is now over, league creation will be available again in 2027',
+            message: 'The season is now over, league creation will be available again in 2027'
+        });
+
         const { name, description } = req.body;
         const code = await generateLeagueCode();
         // New leagues use 2026 season (explicit so server date/cache never yields test year e.g. 3026)
